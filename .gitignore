@@ -1,5 +1,27 @@
+# ---- Private notes (never pushed) ----
 learn/
-
+problem_log.md
 arbiter.txt
 contextForMe.md
 ROADMAP.md
+
+# ---- Secrets ----
+.env
+
+# ---- Python ----
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ---- ML data and training output (too big / private for git) ----
+ml/data/
+runs/
+*.pt
+*.onnx
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

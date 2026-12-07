@@ -1,0 +1,10 @@
+[project]
+name = "curbsight"
+version = "0.1.0"
+description = "AI-assisted curbside bin inspections for cleaner recycling and compost"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+# Let tests import our packages (`app`, `ml`) from the repo root.
+pythonpath = ["."]
+testpaths = ["tests"]

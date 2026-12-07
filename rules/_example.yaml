@@ -1,0 +1,85 @@
+# TEMPLATE: a fictional city, used by the tests and as a starting point.
+# To add a real city: copy this file to rules/<city_id>.yaml, then replace every value
+# with what the city's official recycling guide says. Keep the source_url and date.
+#
+# belongs_in: the bins where the item is ALLOWED. An empty list [] means the item
+#             belongs in no cart at all (it needs a special drop-off, e.g. batteries).
+# fix:        what the resident is told when the item is found in the WRONG bin.
+
+jurisdiction:
+  id: example_city
+  name: Example City (fictional template)
+  source_url: https://example.org/recycling-guide
+  retrieved: 2026-12-08
+
+languages: [en, es]
+
+bins:
+  recycling: { en: "Recycling", es: "Reciclaje" }
+  organics:  { en: "Organics (food & yard)", es: "Orgánicos (comida y jardín)" }
+  trash:     { en: "Trash", es: "Basura" }
+
+items:
+  plastic_film:
+    name: { en: "Plastic bags & film", es: "Bolsas y película de plástico" }
+    belongs_in: [trash]
+    fix:
+      en: "Plastic bags and wrap jam the sorting machines. Put them in the trash, or return clean bags to a store drop-off."
+      es: "Las bolsas y envolturas de plástico atascan las máquinas de clasificación. Póngalas en la basura o devuelva las bolsas limpias a un punto de entrega en la tienda."
+
+  bagged_material:
+    name: { en: "Recyclables in a bag", es: "Reciclables dentro de una bolsa" }
+    belongs_in: [trash]
+    fix:
+      en: "Empty your recyclables loose into the cart. Workers can't open bags, so bagged items go to the landfill."
+      es: "Vacíe sus reciclables sueltos en el contenedor. Los trabajadores no pueden abrir bolsas, así que lo embolsado termina en el relleno sanitario."
+
+  food_waste:
+    name: { en: "Food scraps", es: "Restos de comida" }
+    belongs_in: [organics]
+    fix:
+      en: "Food scraps go in the organics cart, where they become compost."
+      es: "Los restos de comida van en el contenedor de orgánicos, donde se convierten en composta."
+
+  foam:
+    name: { en: "Foam (polystyrene)", es: "Espuma de poliestireno (unicel)" }
+    belongs_in: [trash]
+    fix:
+      en: "Foam cups, trays and packing foam are not recyclable here. Put them in the trash."
+      es: "Los vasos, charolas y empaques de unicel no se reciclan aquí. Póngalos en la basura."
+
+  tangler:
+    name: { en: "Hoses, cords & string lights", es: "Mangueras, cables y luces navideñas" }
+    belongs_in: [trash]
+    fix:
+      en: "Hoses, cords and string lights wrap around sorting equipment. Put hoses in the trash and take cords to an e-waste drop-off."
+      es: "Las mangueras, cables y luces se enredan en el equipo de clasificación. Ponga las mangueras en la basura y lleve los cables a un punto de reciclaje electrónico."
+
+  hazardous:
+    name: { en: "Batteries, vapes & electronics", es: "Baterías, vapeadores y electrónicos" }
+    belongs_in: []
+    hazard: true
+    fix:
+      en: "Never put batteries, vapes or electronics in any cart. They start fires in trucks and recycling plants. Take them to a battery or household hazardous waste drop-off."
+      es: "Nunca ponga baterías, vapeadores ni electrónicos en ningún contenedor. Causan incendios en camiones y plantas de reciclaje. Llévelos a un punto de entrega de baterías o de residuos peligrosos."
+
+  textile:
+    name: { en: "Clothing & textiles", es: "Ropa y textiles" }
+    belongs_in: [trash]
+    fix:
+      en: "Donate clothing that can still be worn. Worn-out textiles go in the trash."
+      es: "Done la ropa que todavía se puede usar. Los textiles desgastados van en la basura."
+
+  soiled_paper:
+    name: { en: "Food-soiled paper", es: "Papel sucio con comida" }
+    belongs_in: [organics]
+    fix:
+      en: "Greasy pizza boxes and used napkins can't be recycled, but they can be composted. Put them in the organics cart."
+      es: "Las cajas de pizza con grasa y las servilletas usadas no se reciclan, pero sí se compostan. Póngalas en el contenedor de orgánicos."
+
+  glass:
+    name: { en: "Glass bottles & jars", es: "Botellas y frascos de vidrio" }
+    belongs_in: [recycling]
+    fix:
+      en: "Empty glass bottles and jars go in the recycling cart."
+      es: "Las botellas y frascos de vidrio vacíos van en el contenedor de reciclaje."

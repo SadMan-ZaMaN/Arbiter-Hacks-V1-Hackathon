@@ -1,0 +1,8 @@
+# Packages the project needs. Install with:  pip install -r requirements.txt
+# More will be added as we reach each phase (FastAPI on Dec 12, etc.).
+
+pydantic>=2.7,<3     # validates the city rules files
+PyYAML>=6.0,<7       # reads the city rules files (.yaml)
+Pillow>=10.4         # opens, rotates and saves photos
+pillow-heif>=0.18    # lets Pillow open iPhone .HEIC photos
+pytest>=8.0          # runs the automated tests
