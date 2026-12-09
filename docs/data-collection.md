@@ -24,10 +24,10 @@ Between scenes: swap items, reshuffle the base layer, move contaminants (on top,
 
 ## Scenes
 
-Base layers (unlabeled background):
-- **Recycling:** clean cans, plastic bottles, cardboard, paper, cartons
-- **Organics:** food scraps plus leaves and grass
-- **Trash:** items outside our classes, such as plastic cutlery, straws, sponges, gloves, sweepings
+**Base layer:** the ordinary items that fill a bin the way a household would, with the scene's contaminants mixed in. Every photo shows the whole filled bin, never one item on its own. Base layers are unlabeled background, so **nothing in a base layer may belong to one of the 9 classes**:
+- **Recycling:** clean cans, plastic bottles, cardboard, paper, cartons (no glass)
+- **Organics:** leaves, grass, twigs. Food scraps go on top in 1–2 piles, and each pile is labeled `food_waste`.
+- **Trash:** items outside our classes, such as plastic cutlery, straws, sponges, gloves, sweepings (no bags, napkins or food)
 
 | # | Light | Bin | Contaminants staged on top of the base layer |
 |---|---|---|---|
