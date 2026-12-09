@@ -1,0 +1,167 @@
+# How each public dataset's categories become our 9 classes (app/classes.py).
+#
+# Every category of a dataset must be listed exactly once, in one of three places:
+#   classes.<our class>  the box is kept and relabeled as our class
+#   background           the box is dropped but the image is kept: for us this object is
+#                        ordinary background (clean cans, plastic bottles, paper...)
+#   drop_image           too ambiguous to label consistently, so the whole image is skipped.
+#                        Keeping it would leave an unboxed object that might be one of our
+#                        classes, which teaches the model that our class is "background".
+# Optional exclude_images: single images (by the dataset's own file name / id) whose labels
+# are wrong for our scheme even though their category is fine. Always say why.
+# ml/coco2yolo.py refuses to run if a category is missing or listed twice (fail fast).
+
+taco:
+  source: https://github.com/pedropro/TACO
+  license: CC BY 4.0
+  license_url: https://zenodo.org/records/3587843
+  citation: >-
+    Pedro F. Proença and Pedro Simões. TACO: Trash Annotations in Context for
+    Litter Detection. arXiv:2003.06975, 2020.
+  classes:
+    plastic_film: [Plastic film, Other plastic wrapper, Single-use carrier bag, Crisp packet, Polypropylene bag]
+    bagged_material: []
+    food_waste: [Food waste]
+    foam: [Foam cup, Foam food container, Styrofoam piece]
+    tangler: [Rope & strings]
+    hazardous: [Battery]
+    textile: [Shoe]
+    soiled_paper: [Tissues]          # tissues found as litter are used
+    glass: [Glass bottle, Broken glass, Glass cup, Glass jar]
+  drop_image:
+    - Garbage bag        # could be an empty bag (plastic_film) or a full one (bagged_material)
+    - Six pack rings     # flexible plastic, but neither clearly film nor a tangler
+    - Pizza box          # can't tell greasy (soiled_paper) from clean (background)
+    - Meal carton        # same problem as pizza boxes
+    - Aerosol            # can be household hazardous waste when not empty
+  background:
+    - Aluminium foil
+    - Aluminium blister pack
+    - Carded blister pack
+    - Other plastic bottle
+    - Clear plastic bottle
+    - Plastic bottle cap
+    - Metal bottle cap
+    - Food Can
+    - Drink can
+    - Toilet tube
+    - Other carton
+    - Egg carton
+    - Drink carton
+    - Corrugated carton
+    - Paper cup
+    - Disposable plastic cup
+    - Other plastic cup
+    - Plastic lid
+    - Metal lid
+    - Other plastic
+    - Magazine paper
+    - Wrapping paper
+    - Normal paper
+    - Paper bag
+    - Plastified paper bag
+    - Spread tub
+    - Tupperware
+    - Disposable food container
+    - Other plastic container
+    - Plastic glooves      # (sic: TACO's spelling)
+    - Plastic utensils
+    - Pop tab
+    - Scrap metal
+    - Squeezable tube
+    - Plastic straw
+    - Paper straw
+    - Cigarette
+    # Small unidentifiable fragments. Treating these as background keeps ~30% more film and
+    # glass boxes; the cost is a little label noise (decided Dec 9, see learn/concepts/07).
+    - Unlabeled litter
+
+bower:
+  # Labels are "object | material" pairs; the count of boxes is in each comment.
+  source: https://huggingface.co/datasets/BowerApp/bower-waste-annotations
+  license: MIT
+  license_url: https://huggingface.co/datasets/BowerApp/bower-waste-annotations/blob/main/README.md
+  citation: >-
+    Bower (BowerApp). bower-waste-annotations: 1,440 consumer phone photos of waste
+    with object and material boxes. Hugging Face, MIT license.
+  classes:
+    plastic_film:
+      - "Flexibles/Bag/Wrapper/Foil/Net | Plastic - Soft"    # 363
+      - "Flexibles/Bag/Wrapper/Foil/Net | Composite"         # 19
+    bagged_material: []
+    food_waste: []
+    foam: []
+    tangler: []
+    hazardous:
+      - "Battery | Hazardous Waste"                          # 387
+      - "Battery | Electronic Waste"                         # 51
+      - "E-cigarette | Electronic Waste"                     # 2
+      - "Electronic Device | Electronic Waste"               # 2
+    textile:
+      - "None | Textiles"                                    # 3
+      - "Flexibles/Bag/Wrapper/Foil/Net | Textiles"          # 1
+    soiled_paper: []
+    glass:
+      - "Bottle | Glass - Non-coloured"                      # 56
+      - "Bottle | Glass - Coloured"                          # 56
+      - "Jar | Glass - Non-coloured"                         # 53
+      - "Jar | Glass - Coloured"                             # 20
+      - "Can/Tin/Cylinder | Glass - Non-coloured"            # 1
+      - "Cup/Tub/Bowl/Bucket | Glass - Non-coloured"         # 1
+  exclude_images:
+    - "213318524120860226"   # a rope coil labeled Textiles: for us rope is a tangler (checked Dec 9)
+  drop_image:   # aerosols (possible hazardous waste) and boxes missing an object or material
+    - "Aerosol | Metal"                                      # 33
+    - "Cup/Tub/Bowl/Bucket | None"                           # 3
+    - "Bottle | None"                                        # 2
+    - "Aerosol | Plastic - Hard"                             # 2
+    - "None | Composite"                                     # 1
+    - "None | Plastic - Hard"                                # 1
+    - "None | None"                                          # 1
+    - "Jar | None"                                           # 1
+    - "Lid/Cap | None"                                       # 1
+    - "Flexibles/Bag/Wrapper/Foil/Net | Plastic - Other"     # 1
+  background:
+    - "Box/Card/Tray/Crate | Fiber - Cardboard / Paper Packaging" # 431
+    - "Lid/Cap | Plastic - Hard"                             # 312
+    - "Bottle | Plastic - Hard"                              # 134
+    - "Can/Tin/Cylinder | Metal"                             # 86
+    - "Lid/Cap | Metal"                                      # 70
+    - "Cup/Tub/Bowl/Bucket | Plastic - Hard"                 # 57
+    - "Box/Card/Tray/Crate | Plastic - Hard"                 # 47
+    - "Gable Top Carton | Fiber - Cardboard / Paper Packaging" # 46
+    - "Aseptic Flat Top Carton | Composite"                  # 43
+    - "Jar | Plastic - Hard"                                 # 37
+    - "Jug | Plastic - Hard"                                 # 29
+    - "Blister Pack | Composite"                             # 27
+    - "Book | Fiber - Paper"                                 # 24
+    - "Paper Product | Fiber - Paper"                        # 18
+    - "Tube | Plastic - Hard"                                # 15
+    - "Can/Tin/Cylinder | Plastic - Hard"                    # 14
+    - "Flexibles/Bag/Wrapper/Foil/Net | Fiber - Cardboard / Paper Packaging" # 13
+    - "Lid/Cap | Composite"                                  # 10
+    - "Flexibles/Bag/Wrapper/Foil/Net | Fiber - Paper"       # 10
+    - "Box/Card/Tray/Crate | Composite"                      # 7
+    - "Box/Card/Tray/Crate | Fiber - Paper"                  # 6
+    - "Cosmetics Containers | Plastic - Hard"                # 5
+    - "Tube | Composite"                                     # 5
+    - "Blister Pack | Plastic - Hard"                        # 5
+    - "Tube | Plastic - Soft"                                # 4
+    - "Book | Composite"                                     # 3
+    - "Bottle | Metal"                                       # 3
+    - "Blister Pack | Fiber - Cardboard / Paper Packaging"   # 3
+    - "Paper Product | Fiber - Other"                        # 3
+    - "Box/Card/Tray/Crate | Metal"                          # 3
+    - "Can/Tin/Cylinder | Fiber - Cardboard / Paper Packaging" # 2
+    - "Cup/Tub/Bowl/Bucket | Composite"                      # 2
+    - "Tube | Metal"                                         # 1
+    - "Tube | Fiber - Paper"                                 # 1
+    - "Bottle | Plastic - Soft"                              # 1
+    - "Lid/Cap | Plastic - Other"                            # 1
+    - "Blister Pack | Fiber - Paper"                         # 1
+    - "Paper Product | Fiber - Cardboard / Paper Packaging"  # 1
+    - "Paper Product | Composite"                            # 1
+    - "Box/Card/Tray/Crate | Plastic - Soft"                 # 1
+    - "Box/Card/Tray/Crate | Plastic - Other"                # 1
+    - "Cup/Tub/Bowl/Bucket | Fiber - Cardboard / Paper Packaging" # 1
+    - "Flexibles/Bag/Wrapper/Foil/Net | Metal"               # 1

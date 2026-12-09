@@ -6,6 +6,7 @@ How CurbSight's own photos were taken. Public datasets (credited in the README) 
 
 - **25 scenes × 4 shots = 100 photos.** A *scene* is one arrangement of items in one bin. All 4 shots of a scene always go into the same data split, so near-identical photos can never leak from training into testing.
 - **Three bin roles:** recycling (15 scenes), organics (6), trash (4). The folder a photo is saved in records its role. Two or three different physical containers are used so the model doesn't learn one bin's color.
+- **Containers:** anything with walls that the camera looks down into: a cardboard box, bucket, laundry basket, storage box or dustbin, with the rim in frame. **No bin liner inside and no plastic sheet underneath:** a liner is `plastic_film`, and as unlabeled background it would teach the model to ignore plastic, including black bags of recyclables (`bagged_material`). Shooting at home is fine; the daylight batch goes on a balcony, roof or doorstep, or beside a large open window.
 - **Every one of the 9 classes appears in at least 5 scenes (≥ 20 photos).** `hazardous` and `glass` appear in 7.
 - **3 clean scenes** (nothing to label) teach the model what an acceptable bin looks like and reduce false alarms.
 - **Three lighting batches:** daylight, afternoon shade or window light, and evening room light with flash.
@@ -65,6 +66,6 @@ Food scraps in organics scenes (7, 8, 15, 21, 22) are also labeled `food_waste`.
 - Only dead batteries, never damaged, swollen, crushed or punctured ones. Gloves on; hands washed after food scraps.
 
 ## Processing
-1. Photos are copied straight from the phone (chat apps strip the capture time) into `ml/data/raw/{recycling,organics,trash}/`.
+1. Photos are copied straight from the phone (chat apps strip the capture time) into `ml/data/raw/{recycling,organics,trash}/`. Best: one folder per scene inside the bin folder, e.g. `ml/data/raw/recycling/s01/` with that scene's 4 photos (the slate photos make this easy). Scene folders are used as-is; without them, scenes are rebuilt from the phone model and capture-time gaps.
 2. `python -m ml.ingest_photos` turns the pixels upright, removes metadata, resizes to 1600 px, skips duplicates and writes `manifest.csv` with capture times.
-3. Scenes are rebuilt from capture-time gaps, and whole scenes are assigned to the test or train split.
+3. After labeling, `python -m ml.split` groups photos into scenes and assigns whole scenes to train, validation or test. The test set gets every class at least twice and is locked once written.

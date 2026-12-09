@@ -6,3 +6,4 @@ PyYAML>=6.0,<7       # reads the city rules files (.yaml)
 Pillow>=10.4         # opens, rotates and saves photos
 pillow-heif>=0.18    # lets Pillow open iPhone .HEIC photos
 pytest>=8.0          # runs the automated tests
+pyarrow>=17          # reads the Bower dataset's .parquet file (ml/get_bower.py)

@@ -7,9 +7,13 @@ For every photo this script:
   4. shrinks it so the longest side is at most --max-side pixels,
   5. saves a clean JPEG with NO metadata (no GPS location, no phone model),
   6. names it <bin type>_<fingerprint>.jpg, so running the script twice never makes duplicates.
-It also writes manifest.csv: one row per image with its bin type and capture time.
+It also writes manifest.csv: one row per image with its bin type, capture time, the phone
+model that took it and any sub-folder it came from. ml/split.py uses these to group photos
+into scenes. The manifest stays on this computer (ml/data/ is gitignored); the images
+themselves carry no metadata at all.
 
-Put raw photos in one sub-folder per bin type:
+Put raw photos in one sub-folder per bin type (deeper sub-folders are allowed, e.g. one per
+person or one per scene: a folder named like s07 is used as that scene's id):
     ml/data/raw/recycling/    ml/data/raw/organics/    ml/data/raw/trash/
 
 Run from the repo root:
@@ -45,6 +49,7 @@ IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
 EXIF_SUB_IFD = 0x8769      # sub-section holding camera details
 DATETIME_ORIGINAL = 36867  # when the shutter was pressed
 DATETIME = 306             # when the file was last changed (fallback)
+MAKE, MODEL = 271, 272     # phone maker and model, e.g. "samsung" "SM-A546E"
 
 
 @dataclass
@@ -55,6 +60,8 @@ class Row:
     width: int
     height: int
     source_sha1: str  # fingerprint of the original file
+    camera: str = ""     # phone maker + model, to tell different people's photos apart
+    subfolder: str = ""  # folder path below the bin-type folder, e.g. "teammate1/s07" ("" if none)
 
 
 def file_sha1(path: Path) -> str:
@@ -78,6 +85,13 @@ def read_taken_at(img: Image.Image) -> str:
         return ""
 
 
+def read_camera(img: Image.Image) -> str:
+    """Phone maker and model from EXIF, e.g. "samsung SM-A546E", or "" if unknown."""
+    exif = img.getexif()
+    parts = [str(exif.get(tag, "")).strip("\x00 ") for tag in (MAKE, MODEL)]
+    return " ".join(p for p in parts if p)
+
+
 def clean_image(img: Image.Image, max_side: int) -> Image.Image:
     """Apply the stored rotation to the pixels, drop transparency, shrink. Returns a new image."""
     img = ImageOps.exif_transpose(img)  # phones save pixels sideways + a "rotate me" tag
@@ -86,14 +100,15 @@ def clean_image(img: Image.Image, max_side: int) -> Image.Image:
     return img
 
 
-def process_one(src: Path, sha1: str, bin_type: str, dst_dir: Path, max_side: int) -> Row:
+def process_one(src: Path, sha1: str, bin_type: str, dst_dir: Path, max_side: int, subfolder: str = "") -> Row:
     name = f"{bin_type}_{sha1[:10]}.jpg"
     with Image.open(src) as img:
         taken_at = read_taken_at(img)  # read BEFORE cleaning: cleaning drops the metadata
+        camera = read_camera(img)
         clean = clean_image(img, max_side)
     # No `exif=` argument, so Pillow writes no metadata at all.
     clean.save(dst_dir / name, "JPEG", quality=90)
-    return Row(name, bin_type, taken_at, clean.width, clean.height, sha1)
+    return Row(name, bin_type, taken_at, clean.width, clean.height, sha1, camera, subfolder)
 
 
 def find_photos(src: Path) -> tuple[list[tuple[Path, str]], list[Path]]:
@@ -142,7 +157,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         seen[sha1] = path
         try:
-            rows.append(process_one(path, sha1, bin_type, args.dst, args.max_side))
+            sub = path.parent.relative_to(args.src / bin_type).as_posix()
+            rows.append(process_one(path, sha1, bin_type, args.dst, args.max_side, "" if sub == "." else sub))
         except Exception as e:  # one broken file shouldn't stop the whole batch
             print(f"FAIL {path}: {e}")
             failed += 1
