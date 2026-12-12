@@ -101,3 +101,24 @@ def test_unknown_bin_is_rejected():
     raw["items"]["glass"]["belongs_in"] = ["blue_bin"]
     with pytest.raises(ValueError):
         CityRules.model_validate(raw)
+
+
+def test_real_cities_disagree_where_their_guides_do():
+    """Same detection, two real cities: San Francisco recycles glass at the curb, Boise doesn't."""
+    sf = load_rules(RULES_DIR / "san_francisco.yaml")
+    boise = load_rules(RULES_DIR / "boise.yaml")
+    assert judge(sf, "glass", "recycling").ok
+    assert not judge(boise, "glass", "recycling").ok
+    # SF: clothing belongs in no cart (donate). Boise: worn-out textiles may go in the trash.
+    assert not judge(sf, "textile", "trash").ok
+    assert judge(boise, "textile", "trash").ok
+    # Both: batteries are a hazard in every cart.
+    for city in (sf, boise):
+        assert all(judge(city, "hazardous", b).hazard and not judge(city, "hazardous", b).ok for b in BIN_TYPES)
+
+
+def test_city_with_a_third_language():
+    sf = load_rules(RULES_DIR / "san_francisco.yaml")
+    v = judge(sf, "food_waste", "recycling", lang="zh")
+    assert v.item_name == "廚餘"
+    assert "綠色堆肥桶" in v.message

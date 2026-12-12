@@ -1,0 +1,110 @@
+# Boise, ID: City of Boise "Curb It" residential carts.
+# Copied from the official pages on 2026-12-10 (no "last updated" date shown):
+#   https://www.cityofboise.org/departments/public-works/curb-it/recycling/
+#   https://www.cityofboise.org/departments/public-works/curb-it/compost/
+#   https://www.cityofboise.org/departments/public-works/curb-it/hefty-renew-orange-bag-program/
+#   https://www.cityofboise.org/departments/public-works/curb-it/hhw/
+#   https://www.cityofboise.org/departments/public-works/curb-it/curb-it-sorting-guide/recycling/glass/
+# The city's item-by-item sorting guide is an app that could not be read, so some items are
+# not covered by the pages above: those rules are our assumption and say so below.
+# To confirm: Curb It, (208) 608-7136.
+#
+# Boise also has a separate, optional "Glass Only" cart. CurbSight inspects the three main
+# carts, so glass is judged against those.
+# Spanish texts were written by us: have a native speaker check them.
+
+jurisdiction:
+  id: boise
+  name: Boise, ID (Curb It)
+  source_url: https://www.cityofboise.org/departments/public-works/curb-it/recycling/
+  retrieved: 2026-12-10
+
+languages: [en, es]
+
+bins:
+  recycling: { en: "Blue recycle cart", es: "Contenedor azul de reciclaje" }
+  organics:  { en: "Compost cart (green lid)", es: "Contenedor de composta (tapa verde)" }
+  trash:     { en: "Trash cart", es: "Contenedor de basura" }
+
+items:
+  # Recycling page: "Plastic bags, films, and foam materials (only allowed in Hefty ReNew orange
+  # bags)". Orange bags are sold through the end of 2026 and collected until June 30, 2027;
+  # after that these plastics go in the trash.
+  plastic_film:
+    name: { en: "Plastic bags & film", es: "Bolsas y película de plástico" }
+    belongs_in: [trash]
+    fix:
+      en: "Loose plastic bags and wrap jam the sorting machines. Put them in the trash, or collect them in an orange Hefty ReNew bag (collected until June 30, 2027)."
+      es: "Las bolsas y envolturas de plástico sueltas atascan las máquinas de clasificación. Póngalas en la basura o júntelas en una bolsa naranja Hefty ReNew (se recogen hasta el 30 de junio de 2027)."
+
+  # Recycling page: "Do not bag your recyclables (unless in Hefty ReNew orange bags)."
+  # The camera can't tell an orange Hefty bag from other bags, so an inspector checks the photo.
+  bagged_material:
+    name: { en: "Recyclables in a bag", es: "Reciclables dentro de una bolsa" }
+    belongs_in: [trash]
+    fix:
+      en: "Put recyclables loose in the blue cart. The only bag allowed is the orange Hefty ReNew bag."
+      es: "Ponga los reciclables sueltos en el contenedor azul. La única bolsa permitida es la bolsa naranja Hefty ReNew."
+
+  # Compost page: fruit and vegetables, meat, fish, dairy, bones.
+  food_waste:
+    name: { en: "Food scraps", es: "Restos de comida" }
+    belongs_in: [organics]
+    fix:
+      en: "Food scraps, including meat, dairy and bones, go in the compost cart."
+      es: "Los restos de comida, incluso carne, lácteos y huesos, van en el contenedor de composta."
+
+  # Recycling page: foam only inside a Hefty ReNew orange bag. Compost page: compostable
+  # take-out containers, cups and trays are "Not for Composting". Otherwise: trash.
+  foam:
+    name: { en: "Foam (polystyrene)", es: "Espuma de poliestireno (unicel)" }
+    belongs_in: [trash]
+    fix:
+      en: "Loose foam is not accepted in the blue cart. Put it in the trash, or in an orange Hefty ReNew bag."
+      es: "La espuma suelta no se acepta en el contenedor azul. Póngala en la basura o en una bolsa naranja Hefty ReNew."
+
+  # ASSUMPTION: hoses, rope, cords and string lights are not on the pages we could read.
+  tangler:
+    name: { en: "Hoses, rope, cords & string lights", es: "Mangueras, cuerdas, cables y luces navideñas" }
+    belongs_in: [trash]
+    fix:
+      en: "Hoses, rope, cords and string lights wrap around sorting equipment. Keep them out of the blue cart: put them in the trash."
+      es: "Las mangueras, cuerdas, cables y luces navideñas se enredan en el equipo de clasificación. No los ponga en el contenedor azul: póngalos en la basura."
+
+  # HHW page: alkaline AA/AAA/C/D may go in the trash; lithium, lithium-ion, button and other
+  # batteries go to a mobile HHW collection site; phones and small electronics too. The camera
+  # can't tell an alkaline battery from a lithium one, so every battery is flagged.
+  hazardous:
+    name: { en: "Batteries, vapes & electronics", es: "Baterías, vapeadores y electrónicos" }
+    belongs_in: []
+    hazard: true
+    fix:
+      en: "Lithium and rechargeable batteries, vapes and electronics start fires in trucks. Take them to a mobile household hazardous waste collection site or the Ada County HHW facility. Only plain alkaline AA, AAA, C and D batteries may go in the trash."
+      es: "Las baterías de litio y recargables, los vapeadores y los electrónicos causan incendios en los camiones. Llévelos a un sitio móvil de recolección de residuos peligrosos o a las instalaciones de residuos peligrosos del condado de Ada. Solo las baterías alcalinas comunes (AA, AAA, C y D) pueden ir en la basura."
+
+  # ASSUMPTION: clothing is not on the pages we could read. Not accepted in recycling or compost.
+  textile:
+    name: { en: "Clothing & textiles", es: "Ropa y textiles" }
+    belongs_in: [trash]
+    fix:
+      en: "Clothing and fabric are not recyclable in the blue cart. Donate clothes that can still be worn; put worn-out textiles in the trash."
+      es: "La ropa y las telas no se reciclan en el contenedor azul. Done la ropa que todavía se puede usar; los textiles desgastados van en la basura."
+
+  # Compost page: "Clean or food-soaked paper towels and napkins". Recycling page does not take
+  # "Food scraps and residue". Greasy pizza boxes and paper plates are on neither page, and
+  # compostable plates are "Not for Composting", so trash is fine for those.
+  soiled_paper:
+    name: { en: "Food-soiled paper", es: "Papel sucio con comida" }
+    belongs_in: [organics, trash]
+    fix:
+      en: "Food-soiled paper can't be recycled. Put used napkins and paper towels in the compost cart; greasy pizza boxes and paper plates go in the trash."
+      es: "El papel sucio con comida no se recicla. Ponga servilletas y toallas de papel usadas en el contenedor de composta; las cajas de pizza con grasa y los platos de papel van en la basura."
+
+  # Glass page: glass goes in the separate "Glass Only" cart or to a free drop-off site, never
+  # in the blue cart. ASSUMPTION: the trash cart is allowed (no page says it is not).
+  glass:
+    name: { en: "Glass bottles & jars", es: "Botellas y frascos de vidrio" }
+    belongs_in: [trash]
+    fix:
+      en: "Glass is not accepted in the blue recycle cart. Recycle bottles and jars in a Glass Only cart or at a free glass drop-off site."
+      es: "El vidrio no se acepta en el contenedor azul de reciclaje. Recicle botellas y frascos en un contenedor Solo Vidrio o en un sitio gratuito de entrega de vidrio."

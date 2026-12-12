@@ -1,0 +1,113 @@
+# San Francisco, CA: Recology San Francisco residential carts.
+# Copied from the official guides on 2026-12-10 (no "last updated" date on either site):
+#   https://www.recology.com/recology-san-francisco/what-goes-where/
+#   https://www.recology.com/recology-san-francisco/your-three-carts/
+#   https://www.sfenvironment.org/sfrecycles  (item pages: plastic bags, household batteries,
+#                                              Styrofoam blocks, usable clothes)
+# Where the guides say nothing, the rule is our assumption and says so below.
+# Chinese (Traditional) and Spanish texts were written by us: have a native speaker check them.
+
+jurisdiction:
+  id: san_francisco
+  name: San Francisco, CA (Recology)
+  source_url: https://www.recology.com/recology-san-francisco/what-goes-where/
+  retrieved: 2026-12-10
+
+languages: [en, es, zh]
+
+bins:
+  recycling: { en: "Blue recycling cart", es: "Contenedor azul de reciclaje", zh: "藍色回收桶" }
+  organics:  { en: "Green compost cart", es: "Contenedor verde de compostaje", zh: "綠色堆肥桶" }
+  trash:     { en: "Black landfill cart", es: "Contenedor negro de basura", zh: "黑色堆填垃圾桶" }
+
+items:
+  # Recology: "plastic bags and other film or flimsy plastics go in the trash."
+  # SF Environment: reuse, donate, or a take-back drop-off.
+  plastic_film:
+    name: { en: "Plastic bags & film", es: "Bolsas y película de plástico", zh: "塑膠袋及塑膠薄膜" }
+    belongs_in: [trash]
+    fix:
+      en: "Plastic bags and wrap tangle the sorting machines. Put them in the black landfill cart, reuse them, or take clean bags to a store take-back bin."
+      es: "Las bolsas y envolturas de plástico se enredan en las máquinas de clasificación. Póngalas en el contenedor negro, reutilícelas o lleve las bolsas limpias a un punto de devolución en una tienda."
+      zh: "塑膠袋和保鮮膜會纏住分揀機器。請放入黑色堆填垃圾桶、重複使用，或把乾淨的膠袋交回商店回收。"
+
+  # Recology: "Recycling must be loose, free of a plastic bag liner."
+  bagged_material:
+    name: { en: "Recyclables in a bag", es: "Reciclables dentro de una bolsa", zh: "裝在袋裡的回收物" }
+    belongs_in: [trash]
+    fix:
+      en: "Empty your recyclables loose into the blue cart, not inside a plastic bag. Bagged recycling can't be sorted."
+      es: "Vacíe sus reciclables sueltos en el contenedor azul, no dentro de una bolsa de plástico. Lo embolsado no se puede clasificar."
+      zh: "請把回收物散裝倒入藍色回收桶，不要裝在塑膠袋裡。裝袋的回收物無法分揀。"
+
+  # Recology: "We accept food scraps, soiled paper, and plants in the green composting cart."
+  food_waste:
+    name: { en: "Food scraps", es: "Restos de comida", zh: "廚餘" }
+    belongs_in: [organics]
+    fix:
+      en: "Food scraps go in the green compost cart, where they become compost."
+      es: "Los restos de comida van en el contenedor verde, donde se convierten en composta."
+      zh: "廚餘請放入綠色堆肥桶，會被製成堆肥。"
+
+  # SF Environment, foam blocks: "Special handling. Don't put in any bin." Clean blocks go to the
+  # Recology transfer station; "meat trays, packing peanuts, and pellets are not eligible for
+  # drop-off", so those go to landfill. Our foam class is mostly cups and trays: landfill cart.
+  foam:
+    name: { en: "Foam (polystyrene)", es: "Espuma de poliestireno (unicel)", zh: "發泡膠（保麗龍）" }
+    belongs_in: [trash]
+    fix:
+      en: "Foam is not recyclable or compostable in San Francisco. Put foam cups, trays and packing peanuts in the black landfill cart. Clean foam blocks can go to the Recology transfer station on Tunnel Avenue."
+      es: "En San Francisco la espuma no se recicla ni se composta. Ponga vasos, charolas y bolitas de empaque de espuma en el contenedor negro. Los bloques de espuma limpios se pueden llevar a la estación de transferencia de Recology en Tunnel Avenue."
+      zh: "三藩市不回收也不堆肥發泡膠。發泡膠杯、餐盒和包裝粒請放入黑色堆填垃圾桶。乾淨的發泡膠塊可送到 Recology 位於 Tunnel Avenue 的轉運站。"
+
+  # ASSUMPTION: neither site lists hoses, rope, cords or string lights. Recology lists plastic
+  # "mixed with metal or rubber" as not recyclable, and electronics as not accepted in any cart.
+  tangler:
+    name: { en: "Hoses, rope, cords & string lights", es: "Mangueras, cuerdas, cables y luces navideñas", zh: "水管、繩子、電線及燈串" }
+    belongs_in: [trash]
+    fix:
+      en: "Hoses, rope and cords wrap around sorting machines. Put hoses and rope in the black landfill cart. Cords and string lights are electronic waste: take them to an e-waste drop-off."
+      es: "Las mangueras, cuerdas y cables se enredan en las máquinas de clasificación. Ponga mangueras y cuerdas en el contenedor negro. Los cables y las luces navideñas son residuos electrónicos: llévelos a un punto de reciclaje electrónico."
+      zh: "水管、繩子和電線會纏住分揀機器。水管和繩子請放入黑色堆填垃圾桶。電線和燈串屬於電子廢物，請送到電子廢物回收點。"
+
+  # SF Environment, household batteries: "Special handling. Don't put in any bin." Houses and small
+  # buildings: "put loose household batteries in a clear plastic bag and place on top of the
+  # black/gray bin", with clear tape over lithium battery contacts. Phones, laptops and vapes are
+  # not accepted in that program.
+  hazardous:
+    name: { en: "Batteries, vapes & electronics", es: "Baterías, vapeadores y electrónicos", zh: "電池、電子煙及電子產品" }
+    belongs_in: []
+    hazard: true
+    fix:
+      en: "Never put batteries, vapes or electronics inside any cart: they start fires. Put household batteries in a clear plastic bag ON TOP of the black cart (tape the ends of lithium batteries). Take phones, laptops and vapes to an e-waste or hazardous waste drop-off."
+      es: "Nunca ponga baterías, vapeadores ni electrónicos dentro de ningún contenedor: causan incendios. Ponga las baterías domésticas en una bolsa de plástico transparente ENCIMA del contenedor negro (cubra con cinta los polos de las baterías de litio). Lleve teléfonos, computadoras portátiles y vapeadores a un punto de residuos electrónicos o peligrosos."
+      zh: "切勿把電池、電子煙或電子產品放入任何垃圾桶內：它們會引起火災。家用電池請裝入透明膠袋，放在黑色垃圾桶的上面（鋰電池兩端請貼上透明膠紙）。手機、手提電腦和電子煙請送到電子廢物或有害廢物回收點。"
+
+  # Recology lists "Clothing/Fabric" as not accepted in any of the three carts and suggests
+  # "donating to a shelter or thrift store". SF Environment: "Donate clean and dry clothes".
+  textile:
+    name: { en: "Clothing & textiles", es: "Ropa y textiles", zh: "衣物及布料" }
+    belongs_in: []
+    fix:
+      en: "Clothing and fabric don't go in any cart. Donate clean, dry clothes to a thrift store or shelter."
+      es: "La ropa y las telas no van en ningún contenedor. Done la ropa limpia y seca a una tienda de segunda mano o a un refugio."
+      zh: "衣物和布料不可放入任何垃圾桶。乾淨、乾爽的衣物請捐給二手店或庇護所。"
+
+  # Recology, compostable soiled paper: "Greasy pizza boxes and paper bags", "Paper plates",
+  # "Paper napkins, tissues, and paper towels".
+  soiled_paper:
+    name: { en: "Food-soiled paper", es: "Papel sucio con comida", zh: "沾有食物的紙" }
+    belongs_in: [organics]
+    fix:
+      en: "Greasy pizza boxes, used napkins, paper towels and paper plates can't be recycled, but they can be composted. Put them in the green compost cart."
+      es: "Las cajas de pizza con grasa, servilletas, toallas de papel y platos de papel usados no se reciclan, pero sí se compostan. Póngalos en el contenedor verde."
+      zh: "沾油的薄餅盒、用過的餐巾紙、紙巾和紙碟不能回收，但可以堆肥。請放入綠色堆肥桶。"
+
+  # Recology: "Glass bottles and jars only (metal caps and lids too)."
+  glass:
+    name: { en: "Glass bottles & jars", es: "Botellas y frascos de vidrio", zh: "玻璃瓶及玻璃罐" }
+    belongs_in: [recycling]
+    fix:
+      en: "Glass bottles and jars, with their metal caps, go in the blue recycling cart."
+      es: "Las botellas y frascos de vidrio, con sus tapas de metal, van en el contenedor azul."
+      zh: "玻璃瓶和玻璃罐（連金屬蓋）請放入藍色回收桶。"

@@ -165,3 +165,47 @@ bower:
     - "Box/Card/Tray/Crate | Plastic - Other"                # 1
     - "Cup/Tub/Bowl/Bucket | Fiber - Cardboard / Paper Packaging" # 1
     - "Flexibles/Bag/Wrapper/Foil/Net | Metal"               # 1
+
+mendeley:
+  # Synthetic: object cut-outs pasted onto COCO outdoor photos, 640x640, YOLO labels (ids 0-9).
+  # WARNING: the ids do NOT match the class names the dataset publishes. Its table says
+  # 6 = battery and 7 = e_waste, but crops of id 6 are drink cans and id 7 is glass bottles.
+  # We looked at ~50 crops of every id (2026-12-10) and named each id by what it really
+  # shows. ml/get_mendeley.py uses these names (ID_NAMES) in id order.
+  #   id  published name   what the crops actually show
+  #   0   plastic          white crumpled bags AND tissues (can't tell apart)
+  #   1   paper            mixed packaging: chip bags, wrappers, bottles, cups
+  #   2   cardboard        face masks and gloves
+  #   3   metal            rope, string, netting
+  #   4   glass            paper, cartons, tissues
+  #   5   organic          cigarette butts and packs
+  #   6   battery          drink cans
+  #   7   e_waste          glass bottles and broken glass
+  #   8   cloth            banana peels and food, mixed with leaves and twigs
+  #   9   other_waste      clothing and fabric (about 3 in 4), plus some wrappers
+  source: https://data.mendeley.com/datasets/2x69gjbcz6/2
+  license: CC BY 4.0
+  license_url: http://creativecommons.org/licenses/by/4.0
+  citation: >-
+    Tanvinur Rahman Siam and Kaushik Deb. A synthetic outdoor waste image dataset with
+    YOLO-format annotations for object detection. Mendeley Data, V2, 2026.
+    doi:10.17632/2x69gjbcz6.2
+  classes:
+    plastic_film: []
+    bagged_material: []
+    food_waste: []
+    foam: []
+    tangler: [rope and string]
+    hazardous: []
+    textile: [cloth]          # noisy (some wrappers), but textile is our rarest class
+    soiled_paper: []
+    glass: [glass bottles]
+  drop_image:
+    - white film or tissue    # plastic_film and soiled_paper mixed in one id
+    - mixed packaging         # chip bags (plastic_film) mixed with bottles (background)
+    - paper and tissue        # tissues (soiled_paper) mixed with clean paper (background)
+    - food and leaves         # food (food_waste) mixed with leaves (background in an organics cart)
+  background:
+    - masks and gloves
+    - cigarettes
+    - cans
